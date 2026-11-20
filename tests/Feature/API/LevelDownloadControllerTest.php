@@ -23,7 +23,7 @@ class LevelDownloadControllerTest extends TestCase
         parent::setUp();
 
         $this->levelSet = LevelSet::factory()->create();
-        $this->fileName = $this->levelSet->name.$this->levelSet->getFileExtension();
+        $this->fileName = $this->levelSet->getFileName();
 
         $disk = Storage::fake('levels');
         $disk->put($this->fileName, 'contents');
@@ -35,9 +35,23 @@ class LevelDownloadControllerTest extends TestCase
         $response->assertRedirect();
     }
 
-    public function test_invalid_file(): void
+    public function test_missing_file_parameter(): void
+    {
+        $response = $this->get('https://example.com/levels/download.php?File=');
+        $response->assertNotFound();
+    }
+
+    public function test_invalid_level_set(): void
     {
         $response = $this->get('https://example.com/levels/download.php?File=downloads/raw/no');
+        $response->assertNotFound();
+    }
+
+    public function test_missing_file(): void
+    {
+        $levelSet = LevelSet::factory()->create();
+
+        $response = $this->get('https://example.com/levels/download.php?File=downloads/raw/'.$levelSet->getFileName());
         $response->assertNotFound();
     }
 

@@ -38,7 +38,7 @@ class DownloadLevelSet implements ShouldQueue
 
         // Already downloaded?
         $disk = Storage::disk('levels');
-        $fileName = $this->levelSet->name.$this->levelSet->getFileExtension();
+        $fileName = $this->levelSet->getFileName();
 
         if ($disk->exists($fileName)) {
             return;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\API;
 
 use App\Helpers\GameUserAgent;
@@ -34,7 +36,7 @@ class LevelDownloadController extends Controller
             }
         }
 
-        $fileName = $levelSet->name.$levelSet->getFileExtension();
+        $fileName = $levelSet->getFileName();
         $fileUrl = rawurlencode($levelSet->name).$levelSet->getFileExtension();
 
         $disk = $storage->disk('levels');

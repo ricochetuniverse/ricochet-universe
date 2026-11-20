@@ -64,7 +64,7 @@ class LevelSet extends Model
 
     public function getDownloadUrl(): string
     {
-        return action('API\LevelDownloadController@download', ['File' => 'downloads/raw/'.$this->name.$this->getFileExtension()]);
+        return action('API\LevelDownloadController@download', ['File' => 'downloads/raw/'.$this->getFileName()]);
     }
 
     #[Scope]
@@ -133,6 +133,11 @@ class LevelSet extends Model
     public function isDesignedForInfinity(): bool
     {
         return $this->game_version === 3;
+    }
+
+    public function getFileName(): string
+    {
+        return $this->name.$this->getFileExtension();
     }
 
     public function getFileExtension(): string

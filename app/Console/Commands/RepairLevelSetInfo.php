@@ -48,7 +48,7 @@ class RepairLevelSetInfo extends Command
     private function deleteFile(LevelSet $levelSet): void
     {
         $disk = Storage::disk('levels');
-        $fileName = $levelSet->name.$levelSet->getFileExtension();
+        $fileName = $levelSet->getFileName();
 
         if ($disk->exists($fileName)) {
             $disk->delete($fileName);
