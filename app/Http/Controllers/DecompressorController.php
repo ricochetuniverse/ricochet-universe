@@ -22,7 +22,12 @@ class DecompressorController extends Controller
             return '';
         }
 
-        $json = json_decode($file, true);
+        try {
+            $json = json_decode($file, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            $json = null;
+        }
+
         if ($json === null) {
             return '';
         }
