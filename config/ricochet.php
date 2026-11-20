@@ -13,4 +13,8 @@ return [
 
     'discord_invite' => env('RICOCHET_DISCORD_INVITE', ''),
     'google_analytics_id' => env('RICOCHET_GOOGLE_ANALYTICS_ID', ''),
+
+    'healthchecks' => [
+        'model_prune' => env('RICOCHET_HEALTHCHECK_MODEL_PRUNE', ''),
+    ],
 ];

@@ -14,7 +14,13 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
+        $healthcheck_model_prune = (string) config('ricochet.healthchecks.model_prune');
+
         $schedule->command('cache:prune-stale-tags')->hourly();
+        $schedule->command('model:prune', [
+            '--path' => 'app',
+        ])->daily()->pingOnSuccessIf($healthcheck_model_prune !== '', $healthcheck_model_prune);
+
         $schedule->command('ricochet-cron:calculate-similar-levels')->daily();
     }
 
