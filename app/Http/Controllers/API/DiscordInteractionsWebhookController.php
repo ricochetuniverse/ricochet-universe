@@ -87,9 +87,9 @@ class DiscordInteractionsWebhookController extends Controller
 
         try {
             $verified = sodium_crypto_sign_verify_detached(
-                sodium_hex2bin($signature),
+                hex2bin($signature),
                 $timestamp.$body,
-                sodium_hex2bin(config('services.discord.public_key'))
+                hex2bin(config('services.discord.public_key'))
             );
         } catch (\Exception) {
             $verified = false;

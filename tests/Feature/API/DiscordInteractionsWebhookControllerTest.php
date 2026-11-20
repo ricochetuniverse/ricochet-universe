@@ -49,4 +49,22 @@ class DiscordInteractionsWebhookControllerTest extends TestCase
 
         $response->assertBadRequest();
     }
+
+    public function test_malformed_signature(): void
+    {
+        $timestamp = time();
+        $body = json_encode(['type' => InteractionType::PING->value], JSON_THROW_ON_ERROR);
+        $response = $this->call('POST', '/api/discord-interactions-webhook', [], [], [], [
+            'HTTP_X_SIGNATURE_ED25519' => '123',
+            'HTTP_X_SIGNATURE_TIMESTAMP' => $timestamp,
+        ], $body);
+
+        $response->assertBadRequest();
+    }
+
+    public function test_empty_body(): void
+    {
+        $response = $this->call('POST', '/api/discord-interactions-webhook', [], [], [], [], '');
+        $response->assertBadRequest();
+    }
 }
