@@ -6,6 +6,7 @@ namespace Tests\Feature\Commands;
 
 use App\LevelSet;
 use App\LevelSetTag;
+use App\Services\LevelSetParser\GameVersion;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -28,7 +29,7 @@ class ConvertCatalogxDotBinTest extends TestCase
             'author' => 'Reflexive',
             'created_at' => Carbon::parse('2004-04-22'),
             'featured' => 0,
-            'game_version' => 2,
+            'game_version' => GameVersion::LOST_WORLDS->value,
             'prerelease' => 0,
             'image_url' => 'images/ReflexiveBSides.jpg',
             'downloads' => 40542,

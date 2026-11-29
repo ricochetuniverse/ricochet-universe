@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Services\LevelSetParser\GameVersion;
 use App\Services\LevelSetRatingsCalculator;
 use Database\Factories\LevelSetFactory;
 use DomainException;
@@ -127,12 +128,12 @@ class LevelSet extends Model
 
     public function isDesignedForLostWorlds(): bool
     {
-        return $this->game_version === 2;
+        return $this->game_version === GameVersion::LOST_WORLDS->value;
     }
 
     public function isDesignedForInfinity(): bool
     {
-        return $this->game_version === 3;
+        return $this->game_version === GameVersion::INFINITY->value;
     }
 
     public function getFileName(): string

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Services\LevelSetParser\GameVersion;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +21,7 @@ class ReflexiveLevelSetSeeder extends Seeder
             'name' => 'Reflexive B Sides',
             'rounds' => 26,
             'author' => 'Reflexive',
-            'game_version' => 2,
+            'game_version' => GameVersion::LOST_WORLDS->value,
             'image_url' => 'images/ReflexiveBSides.jpg',
             'rating' => 4.10638,
             'downloads' => 40542,

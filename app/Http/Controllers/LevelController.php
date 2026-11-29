@@ -8,6 +8,7 @@ use App\Jobs\ParseLevelSet;
 use App\LevelSet;
 use App\Rules\DiscordAttachmentUrl;
 use App\Rules\ValidTimestamp;
+use App\Services\LevelSetParser\GameVersion;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -22,6 +23,7 @@ class LevelController extends Controller
         $author = $request->input('author');
         $tag = $request->input('tag');
         $search = $request->input('search');
+        $version = (int) $request->input('version');
         $prerelease = (bool) $request->input('prerelease', false);
         $orderBy = $request->input('orderBy');
         $orderDirection = $request->input('orderDir');
@@ -79,6 +81,12 @@ class LevelController extends Controller
             $search = null;
         }
 
+        if ($version === GameVersion::LOST_WORLDS->value || $version === GameVersion::INFINITY->value) {
+            $levelSets->where('game_version', $version);
+        } else {
+            $version = null;
+        }
+
         if (! $prerelease) {
             $levelSets->published();
         }
@@ -87,6 +95,7 @@ class LevelController extends Controller
             'author' => $author,
             'tag' => $tag,
             'search' => $search,
+            'version' => $version,
             'prerelease' => $prerelease ? 1 : null,
             'orderBy' => $orderBy,
             'orderDir' => $orderDirection,

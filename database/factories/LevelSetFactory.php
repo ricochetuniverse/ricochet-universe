@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\LevelSet;
+use App\Services\LevelSetParser\GameVersion;
 use Illuminate\Database\Eloquent\Factories\Attributes\UseModel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -26,7 +27,7 @@ class LevelSetFactory extends Factory
             'name' => $this->faker->sentence(),
             'rounds' => 10,
             'author' => $this->faker->name(),
-            'game_version' => 3,
+            'game_version' => GameVersion::INFINITY->value,
             'image_url' => '',
             'description' => $this->faker->sentence(),
         ];
