@@ -88,7 +88,7 @@ class LevelSetUploadProcessorTest extends TestCase
             self::FAKE_DOWNLOAD_URL => file_get_contents(base_path('tests/fixtures/Mac-only Detection Test.RicochetI')),
         ]);
 
-        $this->expectExceptionMessage('This level set requires files that are only available on the Mac edition');
+        $this->expectExceptionMessageIsOrContains('This level set requires files that are only available on the Mac edition');
 
         $processor = new LevelSetUploadProcessor;
         $processor->url = self::FAKE_DOWNLOAD_URL;
