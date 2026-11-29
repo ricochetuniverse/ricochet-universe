@@ -34,6 +34,7 @@ class CatalogService
         return $response;
     }
 
+    // todo clearing cache should not be needed
     public static function clearCache(): void
     {
         Cache::forget(self::CACHE_KEY_HTTPS);

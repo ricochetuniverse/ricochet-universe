@@ -17,7 +17,10 @@ class CatalogController extends Controller
 
         $catalogContent = Cache::flexible(
             $this->getCacheKey($isSecure),
-            [$this->getCacheMinutes() * 60, 60 * 60 * 24],
+            [
+                $this->getCacheMinutes() * 60 * 2, // this should always be fresh due to CacheCatalog cron
+                60 * 60 * 24,
+            ],
             static function () use ($isSecure) {
                 return CatalogService::getCatalog($isSecure);
             }

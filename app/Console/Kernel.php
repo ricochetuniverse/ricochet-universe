@@ -21,6 +21,7 @@ class Kernel extends ConsoleKernel
             '--path' => 'app',
         ])->daily()->pingOnSuccessIf($healthcheck_model_prune !== '', $healthcheck_model_prune);
 
+        $schedule->command('ricochet:cache-catalog')->hourly();
         $schedule->command('ricochet-cron:calculate-similar-levels')->daily();
     }
 
