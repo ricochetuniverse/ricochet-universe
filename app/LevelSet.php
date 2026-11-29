@@ -49,18 +49,35 @@ class LevelSet extends Model
 
     public function getImageUrl(): string
     {
-        // Optimize version 2 of the image URLs as we get redirected at the end anyway
+        $uri = null;
+
+        // Technically, cache/* and images/* are now rewritten by Caddy
         if (str_starts_with($this->image_url, 'cache/')) {
-            $disk = Storage::disk('round-images');
             $fileName = Str::after($this->image_url, 'cache/');
 
-            $uri = Uri::of($disk->url($fileName));
-        } else {
-            // This leads to LevelSetImageController
-            $uri = Uri::of(config('app.url').'/levels/'.$this->image_url);
+            $uri = Storage::disk('round-images')->url($fileName);
+        } elseif ($this->image_url === 'images/none.jpg') {
+            // Why Reflexive did this...
+            $uri = $this->getFallbackImageUrl();
+        } elseif (str_starts_with($this->image_url, 'images/')) {
+            // Ensure image exists, or else fallback to thumbnail of first round
+            $fileName = Str::after($this->image_url, 'images/');
+
+            if (! Storage::disk('legacy-levelset-images')->exists($fileName)) {
+                $uri = $this->getFallbackImageUrl();
+            }
         }
 
-        return $uri->withQuery(['time' => $this->updated_at->unix()]);
+        if (! $uri) {
+            $uri = config('app.url').'/levels/'.$this->image_url;
+        }
+
+        return Uri::of($uri)->withQuery(['time' => $this->updated_at->unix()]);
+    }
+
+    private function getFallbackImageUrl(): string
+    {
+        return Storage::disk('round-images')->url(rawurlencode($this->name.'/1.jpg'));
     }
 
     public function getDownloadUrl(): string
