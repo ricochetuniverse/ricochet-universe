@@ -7,7 +7,7 @@ COPY --from=mlocati/php-extension-installer:2.13.4 /usr/bin/install-php-extensio
 RUN install-php-extensions intl pcntl pdo_mysql redis xdebug
 
 # Install Composer
-COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/bin/composer
 
 COPY extra.ini $PHP_INI_DIR/conf.d/
 
