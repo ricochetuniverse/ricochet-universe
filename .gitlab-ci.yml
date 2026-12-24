@@ -7,7 +7,7 @@ stages:
     image: php:8.5.13-alpine
 
 .node_image:
-    image: node:24
+    image: node:26
 
 npm:
     extends: .node_image

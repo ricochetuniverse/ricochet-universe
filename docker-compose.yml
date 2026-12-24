@@ -57,7 +57,7 @@ services:
       - php
 
   node:
-    image: node:24
+    image: node:26
     volumes:
       - .:/var/ricochetuniverse
     working_dir: /var/ricochetuniverse
